@@ -71,6 +71,10 @@ local function processPurchase(player, npcName)
     -- Atomic transaction: deduct gil and grant satchel together
     player:delGil(price)
     player:changeContainerSize(xi.inv.MOGSATCHEL, 80)
+    -- Record the 80 slots as earned, so 3-complete/otp_satchel_guard.lua keeps them if patch 126 ever breaks
+    if xi.otpSatchelGuard then
+        xi.otpSatchelGuard.recordSize(player)
+    end
 
     -- Success dialog using LQS.event for proper sequencing
     reply(player, {

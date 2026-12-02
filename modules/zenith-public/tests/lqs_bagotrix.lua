@@ -176,6 +176,8 @@ describe('Zenith Bagotrix Mog Satchel vendor', function()
             local paid = 1000000 - player:getGil()
             assert(paid == case.price, string.format('expected to pay %d gil, paid %d', case.price, paid))
             assert(player:getContainerSize(xi.inv.MOGSATCHEL) == 80, string.format('expected an 80 slot Mog Satchel, size is %d', player:getContainerSize(xi.inv.MOGSATCHEL)))
+            -- [Satchel]Size holds size + 1 (otp_satchel_guard.lua)
+            assert(player:getCharVar('[Satchel]Size') == 81, string.format('the purchase did not record 80 earned slots ([Satchel]Size %d), so otp_satchel_guard.lua would take them away', player:getCharVar('[Satchel]Size')))
         end)
     end
 
@@ -188,6 +190,7 @@ describe('Zenith Bagotrix Mog Satchel vendor', function()
 
         assert(player:getGil() == 518999, string.format('gil changed without a sale: %d', player:getGil()))
         assert(player:getContainerSize(xi.inv.MOGSATCHEL) == 0, 'the Mog Satchel was granted without enough gil')
+        assert(player:getCharVar('[Satchel]Size') ~= 81, 'an 80 slot Mog Satchel was recorded as earned without a sale')
 
         -- Let LQS release the dialog lock, then buy for real so the refusal above is not just "nothing happened"
         waitSeconds(4)
